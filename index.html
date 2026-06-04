@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OVA UTS - Temas finales Spring Boot JPA y Proyecto</title>
+  <style>
+    :root{
+      --uts-verde:#bed62f; --azul:#073763; --azul2:#0b5394; --rojo:#c0392b;
+      --verde:#198754; --amarillo:#f4c430; --gris:#f3f6fb; --texto:#1f2937;
+      --sombra:0 14px 34px rgba(0,0,0,.13);
+    }
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--gris);color:var(--texto);line-height:1.6}
+    header{background:linear-gradient(125deg,#fff 0%,#f8fafc 38%,#edf8b8 100%);padding:30px 20px 36px;border-bottom:8px solid var(--uts-verde)}
+    .hero{max-width:1250px;margin:auto;display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:center}
+    .logo{background:white;border-radius:24px;padding:18px;box-shadow:var(--sombra);text-align:center}.logo img{max-width:100%;height:auto}
+    h1{margin:0;color:var(--azul);font-size:clamp(2rem,4vw,3.45rem);line-height:1.05} header p{font-size:1.12rem;margin:.75rem 0 0;max-width:980px}
+    .docente{display:inline-block;margin-top:16px;background:var(--azul);color:white;border-radius:999px;padding:10px 18px;font-weight:bold}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.chips span{background:white;border:1px solid #d1d5db;padding:7px 12px;border-radius:999px;font-weight:bold;color:var(--azul)}
+    nav{position:sticky;top:0;z-index:100;background:white;box-shadow:0 6px 20px rgba(0,0,0,.1);display:flex;gap:6px;overflow-x:auto;padding:10px;justify-content:center}
+    nav a{color:var(--azul);text-decoration:none;font-weight:bold;padding:9px 12px;border-radius:12px;white-space:nowrap;font-size:.92rem} nav a:hover{background:var(--uts-verde);color:#111}
+    main{max-width:1250px;margin:auto;padding:24px 16px 70px} section{background:white;margin:26px 0;padding:28px;border-radius:26px;box-shadow:var(--sombra)}
+    h2{margin-top:0;color:var(--azul);font-size:2rem;border-left:10px solid var(--uts-verde);padding-left:14px} h3{color:var(--azul2);margin-bottom:8px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card{background:#f8fafc;border:1px solid #e5e7eb;border-radius:20px;padding:20px;transition:.25s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.12)}
+    .badge{display:inline-block;background:var(--uts-verde);color:#1f2937;padding:5px 11px;border-radius:999px;font-size:.82rem;font-weight:bold;margin-bottom:6px}
+    .nota{background:#fefce8;border-left:7px solid var(--amarillo);padding:16px;border-radius:16px;margin:16px 0}.exito{background:#ecfdf5;border-left:7px solid var(--verde);padding:16px;border-radius:16px;margin:16px 0;font-weight:bold}.alerta{background:#fff1f2;border-left:7px solid var(--rojo);padding:16px;border-radius:16px;margin:16px 0}
+    .panel{background:#0f172a;color:#e5e7eb;border-radius:18px;padding:18px;overflow:auto;font-family:Consolas,Monaco,monospace;white-space:pre-wrap;min-height:120px;font-size:.95rem}.btn{border:0;border-radius:13px;padding:11px 15px;margin:5px;background:var(--azul);color:white;font-weight:bold;cursor:pointer}.btn:hover{background:var(--azul2)}.btn2{background:var(--uts-verde);color:#111}.btn3{background:var(--rojo)}.btn4{background:var(--verde)}
+    .resultado{background:#eef6ff;border-left:7px solid var(--azul2);padding:16px;border-radius:16px;margin-top:12px;font-weight:bold} table{width:100%;border-collapse:collapse;border-radius:16px;overflow:hidden;margin-top:12px} th,td{padding:13px;border-bottom:1px solid #e5e7eb;text-align:left;vertical-align:top} th{background:var(--azul);color:white}tr:nth-child(even){background:#f8fafc}
+    input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:12px;margin:6px 0 12px;font-size:1rem}.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:18px 0}.flow div{background:var(--azul);color:white;padding:15px 18px;border-radius:16px;font-weight:bold;text-align:center}.arrow{font-size:1.8rem;color:var(--rojo);font-weight:bold}
+    .quiz-option,.check{padding:12px;border:1px solid #cbd5e1;border-radius:13px;background:#f8fafc;margin:8px 0;cursor:pointer}.quiz-option:hover,.check:hover{background:#edf8b8}.done{background:#dcfce7!important;border-color:#16a34a!important}.footer{text-align:center;background:var(--azul);color:white;padding:32px 18px}.small{font-size:.9rem;color:#64748b}
+    @media(max-width:760px){.hero{grid-template-columns:1fr}.logo{max-width:240px}.flow{flex-direction:column}.arrow{transform:rotate(90deg)}nav{justify-content:flex-start}section{padding:20px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Unidades_Tecnol%C3%B3gicas_de_Santander_%28UTS%29_logo.png" alt="Logo UTS"></div>
+    <div>
+      <h1>OVA Final: Spring Boot JPA, controladores avanzados y cierre del proyecto</h1>
+      <p>Clase de 1 hora para cerrar los temas del tercer corte: persistencia con JPA, relaciones básicas, validaciones, flujo completo y preparación de entrega del prototipo.</p>
+      <div class="docente">Docente: Pedro Antonio Ramírez García</div>
+      <div class="chips"><span>Duración: 1 hora</span><span>Spring Boot</span><span>JPA</span><span>CRUD final</span><span>Proyecto final</span></div>
+    </div>
+  </div>
+</header>
+<nav>
+  <a href="#ruta">Ruta</a><a href="#repaso">Repaso</a><a href="#jpa">JPA</a><a href="#relaciones">Relaciones</a><a href="#validaciones">Validaciones</a><a href="#simulador">Simulador</a><a href="#codigo">Código</a><a href="#taller">Taller</a><a href="#entrega">Entrega</a>
+</nav>
+<main>
+<section id="ruta">
+  <h2>0. Ruta de la clase de 1 hora</h2>
+  <div class="grid">
+    <div class="card"><span class="badge">10 min</span><h3>Repaso</h3><p>Recordar Controller, Service, Repository, Model y View.</p></div>
+    <div class="card"><span class="badge">15 min</span><h3>JPA y persistencia</h3><p>Entender cómo una clase Java se convierte en tabla.</p></div>
+    <div class="card"><span class="badge">10 min</span><h3>Relaciones y validaciones</h3><p>Explicar campos, reglas y conexiones entre entidades.</p></div>
+    <div class="card"><span class="badge">15 min</span><h3>Simulador y código</h3><p>Ver el flujo completo de guardar y consultar.</p></div>
+    <div class="card"><span class="badge">10 min</span><h3>Taller cierre</h3><p>Aplicar a su proyecto y definir evidencias finales.</p></div>
+  </div>
+</section>
+
+<section id="repaso">
+  <h2>1. Repaso rápido: el mapa mental de Spring Boot</h2>
+  <div class="flow"><div>Vista HTML</div><span class="arrow">→</span><div>Controller</div><span class="arrow">→</span><div>Service</div><span class="arrow">→</span><div>Repository</div><span class="arrow">→</span><div>Base de datos</div></div>
+  <div class="nota"><strong>Frase para explicar:</strong> “Hoy vamos a cerrar el ciclo. Ya no solo veremos rutas; veremos cómo los datos se guardan, se validan y quedan listos para el prototipo final.”</div>
+</section>
+
+<section id="jpa">
+  <h2>2. ¿Qué es JPA explicado fácil?</h2>
+  <p><strong>JPA</strong> permite que una clase Java represente una tabla de la base de datos. Así el programador trabaja con objetos, pero el sistema guarda información en tablas.</p>
+  <table>
+    <thead><tr><th>Lenguaje natural</th><th>Sintaxis</th><th>Significado</th></tr></thead>
+    <tbody>
+      <tr><td>Esta clase será una tabla.</td><td>@Entity</td><td>Convierte la clase en entidad persistente.</td></tr>
+      <tr><td>Este campo identifica cada registro.</td><td>@Id</td><td>Marca la llave primaria.</td></tr>
+      <tr><td>El id se genera solo.</td><td>@GeneratedValue</td><td>Autonumérico.</td></tr>
+      <tr><td>Este campo es obligatorio.</td><td>@Column(nullable=false)</td><td>No permite vacío.</td></tr>
+    </tbody>
+  </table>
+  <div class="panel">// @Entity indica que esta clase será una tabla en la base de datos
+@Entity
+public class Producto {
+
+    // @Id indica que este campo será la llave primaria
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    // Nombre del producto
+    private String nombre;
+
+    // Precio del producto
+    private double precio;
+
+    // Cantidad disponible
+    private int cantidad;
+}</div>
+</section>
+
+<section id="relaciones">
+  <h2>3. Relaciones entre entidades sin enredarse</h2>
+  <p>En un proyecto real, una entidad casi nunca está sola. Un producto puede tener categoría; una cita puede tener paciente; una matrícula puede tener estudiante.</p>
+  <table>
+    <thead><tr><th>Relación</th><th>Ejemplo natural</th><th>Idea</th></tr></thead>
+    <tbody>
+      <tr><td>Uno a muchos</td><td>Una categoría tiene muchos productos.</td><td>Una tabla principal agrupa muchos registros.</td></tr>
+      <tr><td>Muchos a uno</td><td>Muchos productos pertenecen a una categoría.</td><td>Cada producto apunta a una categoría.</td></tr>
+      <tr><td>Uno a uno</td><td>Un usuario tiene un perfil.</td><td>Un registro se conecta con otro.</td></tr>
+    </tbody>
+  </table>
+  <div class="panel">// Muchos productos pueden pertenecer a una categoría
+@ManyToOne
+@JoinColumn(name = "categoria_id")
+private Categoria categoria;</div>
+  <div class="nota"><strong>Traducción:</strong> “Este producto pertenece a una categoría. En base de datos se guarda el id de la categoría.”</div>
+</section>
+
+<section id="validaciones">
+  <h2>4. Validaciones: reglas antes de guardar</h2>
+  <p>Una aplicación seria no debe guardar cualquier cosa. Debe revisar reglas mínimas.</p>
+  <table>
+    <thead><tr><th>Regla</th><th>Lenguaje natural</th><th>Código ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td>Nombre obligatorio</td><td>No puedo guardar sin nombre.</td><td>nombre == null || nombre.isBlank()</td></tr>
+      <tr><td>Precio válido</td><td>El precio no puede ser negativo.</td><td>precio &lt; 0</td></tr>
+      <tr><td>Cantidad válida</td><td>La cantidad no puede ser menor que cero.</td><td>cantidad &lt; 0</td></tr>
+      <tr><td>Correo válido</td><td>Debe tener @.</td><td>correo.contains("@")</td></tr>
+    </tbody>
+  </table>
+  <div class="panel">public Producto guardar(Producto producto) {
+
+    // Validar que el nombre no esté vacío
+    if(producto.getNombre() == null || producto.getNombre().isBlank()) {
+        throw new RuntimeException("El nombre es obligatorio");
+    }
+
+    // Validar que el precio no sea negativo
+    if(producto.getPrecio() < 0) {
+        throw new RuntimeException("El precio no puede ser negativo");
+    }
+
+    // Si pasa las validaciones, se guarda
+    return productoRepository.save(producto);
+}</div>
+</section>
+
+<section id="simulador">
+  <h2>5. Simulador: ¿qué necesita mi entidad?</h2>
+  <p>Seleccione una entidad y vea campos, rutas, validaciones y posible aplicación.</p>
+  <select id="entidad">
+    <option value="">Seleccione</option>
+    <option value="producto">Producto</option>
+    <option value="estudiante">Estudiante</option>
+    <option value="cita">Cita médica</option>
+    <option value="vehiculo">Vehículo</option>
+    <option value="libro">Libro</option>
+  </select>
+  <button class="btn" onclick="simularEntidad()">Analizar entidad</button>
+  <div id="resultadoEntidad" class="resultado">Seleccione una entidad.</div>
+  <div id="codigoEntidad" class="panel">Aquí aparecerá la estructura sugerida.</div>
+</section>
+
+<section id="codigo">
+  <h2>6. Código final explicado: flujo guardar producto</h2>
+  <div class="grid">
+    <div class="card"><span class="badge">Controller</span><h3>Recibe formulario</h3><div class="panel">@PostMapping("/productos/guardar")
+public String guardar(Producto producto) {
+
+    // El Controller recibe los datos del formulario
+    productoService.guardar(producto);
+
+    // Redirige nuevamente al listado
+    return "redirect:/productos";
+}</div></div>
+    <div class="card"><span class="badge">Service</span><h3>Valida y procesa</h3><div class="panel">public Producto guardar(Producto producto) {
+
+    // Aquí viven las reglas del negocio
+    if(producto.getPrecio() < 0) {
+        throw new RuntimeException("Precio inválido");
+    }
+
+    return productoRepository.save(producto);
+}</div></div>
+    <div class="card"><span class="badge">Repository</span><h3>Guarda en BD</h3><div class="panel">public interface ProductoRepository 
+    extends JpaRepository&lt;Producto, Long&gt; {
+
+    // Spring ya trae save(), findAll(), findById(), deleteById()
+}</div></div>
+  </div>
+</section>
+
+<section id="taller">
+  <h2>7. Taller de cierre para aplicar al proyecto</h2>
+  <p>Cada grupo debe completar esta mini guía con su proyecto.</p>
+  <table>
+    <thead><tr><th>Punto</th><th>Respuesta del grupo</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td>Entidad principal</td><td>________________</td><td>Producto</td></tr>
+      <tr><td>Campos</td><td>________________</td><td>id, nombre, precio, cantidad</td></tr>
+      <tr><td>Validación 1</td><td>________________</td><td>Precio no negativo</td></tr>
+      <tr><td>Relación</td><td>________________</td><td>Producto pertenece a categoría</td></tr>
+      <tr><td>Rutas CRUD</td><td>________________</td><td>/productos, /productos/nuevo, /productos/guardar</td></tr>
+      <tr><td>Qué muestra la vista</td><td>________________</td><td>Tabla de productos</td></tr>
+    </tbody>
+  </table>
+  <div class="exito">Tarea: aplicar esta estructura al proyecto final y llevar el borrador de entidad, rutas, validaciones y vista.</div>
+</section>
+
+<section id="entrega">
+  <h2>8. Criterios de entrega final</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Modelo</h3><p>Entidad con campos y anotaciones básicas JPA.</p></div>
+    <div class="card"><h3>2. Rutas</h3><p>Listado de rutas CRUD explicadas en lenguaje natural.</p></div>
+    <div class="card"><h3>3. Validaciones</h3><p>Mínimo dos reglas de negocio.</p></div>
+    <div class="card"><h3>4. Vista</h3><p>Formulario y tabla de consulta.</p></div>
+    <div class="card"><h3>5. Explicación</h3><p>El grupo debe explicar el flujo: usuario → controller → service → repository → BD.</p></div>
+    <div class="card"><h3>6. Aplicabilidad</h3><p>Debe relacionarse con su proyecto del tercer corte.</p></div>
+  </div>
+  <div class="nota"><strong>Frase de cierre:</strong> “Un proyecto profesional no es solo que funcione; es que esté organizado, se pueda explicar y pueda crecer.”</div>
+</section>
+</main>
+<footer class="footer"><h3>Unidades Tecnológicas de Santander - UTS</h3><p>OVA final · Spring Boot JPA y Proyecto</p><p><strong>Docente:</strong> Pedro Antonio Ramírez García</p></footer>
+<script>
+function simularEntidad(){
+  const e=document.getElementById('entidad').value;
+  const r=document.getElementById('resultadoEntidad');
+  const c=document.getElementById('codigoEntidad');
+  const datos={
+    producto:['Producto: útil para inventarios, tiendas y bodegas. Validar precio y cantidad.', 'Campos sugeridos:\n- id\n- nombre\n- precio\n- cantidad\n- categoria\n\nRutas:\nGET /productos\nGET /productos/nuevo\nPOST /productos/guardar\nGET /productos/editar/{id}\nGET /productos/eliminar/{id}\n\nValidaciones:\n- nombre obligatorio\n- precio no negativo'],
+    estudiante:['Estudiante: útil para sistemas académicos. Validar nombre, correo y programa.', 'Campos sugeridos:\n- id\n- nombre\n- correo\n- programa\n- semestre\n\nRutas:\nGET /estudiantes\nPOST /estudiantes/guardar\n\nValidaciones:\n- correo con @\n- nombre obligatorio'],
+    cita:['Cita médica: útil para salud. Validar paciente, fecha y médico.', 'Campos sugeridos:\n- id\n- paciente\n- medico\n- fecha\n- estado\n\nRelación:\nMuchas citas pueden pertenecer a un paciente.'],
+    vehiculo:['Vehículo: útil para tránsito, parqueaderos o inventarios. Validar placa y modelo.', 'Campos sugeridos:\n- id\n- placa\n- marca\n- modelo\n- propietario\n\nValidaciones:\n- placa obligatoria\n- modelo válido'],
+    libro:['Libro: útil para biblioteca. Validar título, autor y disponibilidad.', 'Campos sugeridos:\n- id\n- titulo\n- autor\n- categoria\n- disponible\n\nRelación:\nMuchos libros pueden pertenecer a una categoría.']
+  };
+  if(!datos[e]){r.textContent='Seleccione una entidad.';c.textContent='Aquí aparecerá la estructura sugerida.';return}
+  r.textContent=datos[e][0]; c.textContent=datos[e][1];
+}
+</script>
+</body>
+</html>
